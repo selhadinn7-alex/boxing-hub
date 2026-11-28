@@ -13,6 +13,7 @@
 <body>
 
 <header>
+
     <div class="logo">
         BOXING <span>HUB</span>
     </div>
@@ -22,9 +23,12 @@
         <a href="training.html">Training</a>
         <a href="techniques.html">Techniques</a>
         <a href="workouts.html">Workouts</a>
+        <a href="timer.html">Timer</a>
         <a href="ai-coach.html">AI Coach</a>
     </nav>
+
 </header>
+
 
 <main>
 
@@ -32,7 +36,9 @@
 
     <div class="hero-content">
 
-        <p class="tagline">AI BOXING COACH</p>
+        <p class="tagline">
+            AI BOXING COACH
+        </p>
 
         <h1>
             YOUR PERSONAL<br>
@@ -40,49 +46,79 @@
         </h1>
 
         <p class="description">
-            Get boxing training guidance, technique explanations
-            and workout ideas with your AI coach.
+            Ask questions about boxing training,
+            techniques and workouts.
         </p>
 
     </div>
 
 </section>
 
+
 <section class="features">
 
-    <h2>AI COACH</h2>
+    <h2>ASK YOUR COACH</h2>
 
     <div class="cards">
 
         <div class="card">
+
             <div class="icon">🤖</div>
 
-            <h3>Ask Your Coach</h3>
+            <h3>Boxing Coach</h3>
 
             <p>
-                Ask questions about boxing basics,
-                training and technique.
+                Type your question below and
+                get a basic training response.
             </p>
-
-            <br>
 
             <input
                 type="text"
                 id="question"
-                placeholder="Ask your boxing question..."
-                style="width:100%; padding:12px; border-radius:5px; border:none;"
+                placeholder="Example: What is a jab?"
+                style="
+                    width:100%;
+                    padding:14px;
+                    margin-top:15px;
+                    border-radius:6px;
+                    border:1px solid #333;
+                    background:#080808;
+                    color:white;
+                    outline:none;
+                "
             >
 
             <br><br>
 
             <button
                 onclick="askCoach()"
-                style="padding:12px 25px; background:#e63946; color:white; border:none; border-radius:5px; cursor:pointer;"
+                style="
+                    padding:14px 28px;
+                    background:#e63946;
+                    color:white;
+                    border:none;
+                    border-radius:5px;
+                    cursor:pointer;
+                    font-weight:bold;
+                "
             >
                 ASK COACH
             </button>
 
-            <p id="answer" style="margin-top:20px;"></p>
+            <div
+                id="answer"
+                style="
+                    margin-top:25px;
+                    padding:15px;
+                    background:#080808;
+                    border:1px solid #292929;
+                    border-radius:6px;
+                    color:#ddd;
+                    line-height:1.6;
+                "
+            >
+                Your coach's answer will appear here.
+            </div>
 
         </div>
 
@@ -92,26 +128,74 @@
 
 </main>
 
+
 <footer>
-    <p>© 2026 Boxing Hub | Train Hard. Fight Smart.</p>
+
+    <p>
+        © 2026 Boxing Hub | Train Hard. Fight Smart.
+    </p>
+
 </footer>
+
 
 <script>
 
 function askCoach() {
 
-    const question = document.getElementById("question").value;
-    const answer = document.getElementById("answer");
+    const question =
+        document.getElementById("question").value
+        .trim();
 
-    if (question.trim() === "") {
+    const answer =
+        document.getElementById("answer");
 
-        answer.textContent = "Please enter a question.";
+
+    if (question === "") {
+
+        answer.textContent =
+            "Please enter a boxing question.";
 
         return;
     }
 
-    answer.textContent =
-        "AI Coach: Great question! Keep practicing the basics, focus on good technique and train safely.";
+
+    const q = question.toLowerCase();
+
+
+    if (q.includes("jab")) {
+
+        answer.textContent =
+            "A jab is a basic straight punch from the lead hand. Focus on balance, controlled movement and returning your hand to your guard.";
+
+    }
+
+    else if (q.includes("stance")) {
+
+        answer.textContent =
+            "A basic boxing stance should feel balanced and stable. Keep your hands up, chin protected and feet positioned comfortably.";
+
+    }
+
+    else if (q.includes("footwork")) {
+
+        answer.textContent =
+            "Good footwork helps you stay balanced while moving. Practice small controlled steps rather than crossing your feet.";
+
+    }
+
+    else if (q.includes("workout")) {
+
+        answer.textContent =
+            "A beginner workout can include a warm-up, basic footwork, shadow boxing and a cool-down. Keep the intensity appropriate for your fitness level.";
+
+    }
+
+    else {
+
+        answer.textContent =
+            "Good question! Start with the fundamentals: stance, footwork, basic punches, defense and controlled practice.";
+
+    }
 
 }
 
