@@ -63,6 +63,84 @@
             font-weight: bold;
         }
 
+        /* Training Calendar */
+
+        .calendar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .calendar-header h3 {
+            color: #e63946;
+            text-align: center;
+        }
+
+        .calendar-header button {
+            background: #e63946;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 6px;
+        }
+
+        .calendar-weekday {
+            text-align: center;
+            font-weight: bold;
+            padding: 8px 0;
+            color: #e63946;
+            font-size: 13px;
+        }
+
+        .calendar-day {
+            min-height: 55px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            background: #222;
+            border-radius: 8px;
+            color: white;
+            font-size: 14px;
+        }
+
+        .calendar-day.empty {
+            background: transparent;
+        }
+
+        .calendar-day.today {
+            border: 2px solid #e63946;
+        }
+
+        .calendar-day.trained {
+            background: #284b35;
+            color: white;
+        }
+
+        .calendar-day .activity-dot {
+            color: #65e68b;
+            font-size: 12px;
+        }
+
+        .calendar-legend {
+            margin-top: 18px;
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            font-size: 13px;
+        }
+
         body.light-mode .weekly-chart {
             background: #eeeeee;
         }
@@ -70,6 +148,30 @@
         body.light-mode .chart-value,
         body.light-mode .chart-day small {
             color: #222;
+        }
+
+        body.light-mode .calendar-day {
+            background: #eeeeee;
+            color: #222;
+        }
+
+        body.light-mode .calendar-day.trained {
+            background: #c9f2d3;
+        }
+
+        body.light-mode .calendar-day.empty {
+            background: transparent;
+        }
+
+        @media (max-width: 500px) {
+            .calendar-day {
+                min-height: 43px;
+                font-size: 12px;
+            }
+
+            .calendar-grid {
+                gap: 3px;
+            }
         }
     </style>
 </head>
@@ -96,90 +198,138 @@
 
 <main>
 
-<section class="hero">
-    <h1>MY PROGRESS</h1>
-    <p>Track your boxing training journey.</p>
-</section>
+    <section class="hero">
+        <h1>MY PROGRESS</h1>
+        <p>Track your boxing training journey.</p>
+    </section>
 
-<section class="container">
+    <!-- Training Statistics -->
 
-    <div class="grid">
+    <section class="container">
+
+        <div class="grid">
+
+            <div class="card">
+                <h2>Training Sessions</h2>
+                <p id="sessions">0 sessions completed</p>
+                <button class="btn" onclick="addSession()">
+                    + ADD SESSION
+                </button>
+            </div>
+
+            <div class="card">
+                <h2>Training Minutes</h2>
+                <p id="minutes">0 minutes</p>
+                <button class="btn" onclick="addMinutes()">
+                    + 10 MINUTES
+                </button>
+            </div>
+
+            <div class="card">
+                <h2>Training Streak</h2>
+                <p id="streak">0 days</p>
+                <button class="btn" onclick="addDay()">
+                    + TRAINING DAY
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Weekly Training Chart -->
+
+    <section class="container">
 
         <div class="card">
-            <h2>Training Sessions</h2>
-            <p id="sessions">0 sessions completed</p>
-            <button class="btn" onclick="addSession()">
-                + ADD SESSION
-            </button>
+            <h2>WEEKLY TRAINING ACTIVITY</h2>
+            <p>Your daily training minutes</p>
+
+            <div class="weekly-chart" id="weeklyChart"></div>
+
+            <p style="text-align:center; margin-top:15px;">
+                <span style="color:#e63946;">■</span>
+                Training Minutes
+            </p>
         </div>
+
+    </section>
+
+    <!-- Training Achievements -->
+
+    <section class="container">
+
+        <h2 style="color:#e63946; margin-bottom:20px;">
+            🏆 TRAINING ACHIEVEMENTS
+        </h2>
+
+        <div class="grid">
+
+            <div class="card achievement-card">
+                <h2>🥉 First Session</h2>
+                <p>Complete your first training session.</p>
+                <h3 class="achievement-status" id="badge1">
+                    🔒 LOCKED
+                </h3>
+            </div>
+
+            <div class="card achievement-card">
+                <h2>🥈 5 Sessions</h2>
+                <p>Complete 5 training sessions.</p>
+                <h3 class="achievement-status" id="badge5">
+                    🔒 LOCKED
+                </h3>
+            </div>
+
+            <div class="card achievement-card">
+                <h2>🥇 10 Sessions</h2>
+                <p>Complete 10 training sessions.</p>
+                <h3 class="achievement-status" id="badge10">
+                    🔒 LOCKED
+                </h3>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Training Calendar -->
+
+    <section class="container">
 
         <div class="card">
-            <h2>Training Minutes</h2>
-            <p id="minutes">0 minutes</p>
-            <button class="btn" onclick="addMinutes()">
-                + 10 MINUTES
-            </button>
+
+            <h2 style="color:#e63946;">
+                📅 TRAINING CALENDAR
+            </h2>
+
+            <p>Track your training days.</p>
+
+            <div class="calendar-header">
+
+                <button onclick="changeMonth(-1)">
+                    ❮
+                </button>
+
+                <h3 id="calendarMonth"></h3>
+
+                <button onclick="changeMonth(1)">
+                    ❯
+                </button>
+
+            </div>
+
+            <div class="calendar-grid" id="calendarGrid"></div>
+
+            <div class="calendar-legend">
+                <span>🟩 Training Day</span>
+                <span>⬜ Rest Day</span>
+                <span>🔴 Today</span>
+            </div>
+
         </div>
 
-        <div class="card">
-            <h2>Training Streak</h2>
-            <p id="streak">0 days</p>
-            <button class="btn" onclick="addDay()">
-                + TRAINING DAY
-            </button>
-        </div>
-
-    </div>
-
-    <div class="card">
-        <h2>WEEKLY TRAINING ACTIVITY</h2>
-        <p>Your daily training minutes</p>
-
-        <div class="weekly-chart" id="weeklyChart"></div>
-
-        <p style="text-align:center; margin-top:15px;">
-            <span style="color:#e63946;">■</span>
-            Training Minutes
-        </p>
-    </div>
-
-</section>
-
-<section class="container">
-
-    <h2 style="color:#e63946; margin-bottom:20px;">
-        🏆 TRAINING ACHIEVEMENTS
-    </h2>
-
-    <div class="grid">
-
-        <div class="card achievement-card">
-            <h2>🥉 First Session</h2>
-            <p>Complete your first training session.</p>
-            <h3 class="achievement-status" id="badge1">
-                🔒 LOCKED
-            </h3>
-        </div>
-
-        <div class="card achievement-card">
-            <h2>🥈 5 Sessions</h2>
-            <p>Complete 5 training sessions.</p>
-            <h3 class="achievement-status" id="badge5">
-                🔒 LOCKED
-            </h3>
-        </div>
-
-        <div class="card achievement-card">
-            <h2>🥇 10 Sessions</h2>
-            <p>Complete 10 training sessions.</p>
-            <h3 class="achievement-status" id="badge10">
-                🔒 LOCKED
-            </h3>
-        </div>
-
-    </div>
-
-</section>
+    </section>
 
 </main>
 
@@ -189,7 +339,8 @@
 
 <script>
 
-// Get saved statistics
+// Load saved statistics
+
 let sessions = Number(localStorage.getItem("sessions")) || 0;
 let minutes = Number(localStorage.getItem("minutes")) || 0;
 let streak = Number(localStorage.getItem("streak")) || 0;
@@ -197,8 +348,15 @@ let streak = Number(localStorage.getItem("streak")) || 0;
 let weeklyActivity =
     JSON.parse(localStorage.getItem("boxingWeeklyActivity")) || {};
 
+// Calendar date
+
+let calendarDate = new Date();
+
+
 // Get date key
+
 function getDateKey(date) {
+
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, "0");
     const day = String(date.getDate()).padStart(2, "0");
@@ -206,12 +364,15 @@ function getDateKey(date) {
     return `${year}-${month}-${day}`;
 }
 
+
 // Save daily activity
+
 function saveDailyActivity(type, amount) {
 
     const today = getDateKey(new Date());
 
     if (!weeklyActivity[today]) {
+
         weeklyActivity[today] = {
             minutes: 0,
             sessions: 0,
@@ -219,7 +380,8 @@ function saveDailyActivity(type, amount) {
         };
     }
 
-    weeklyActivity[today][type] += amount;
+    weeklyActivity[today][type] =
+        (Number(weeklyActivity[today][type]) || 0) + amount;
 
     localStorage.setItem(
         "boxingWeeklyActivity",
@@ -227,7 +389,9 @@ function saveDailyActivity(type, amount) {
     );
 }
 
+
 // Update statistics
+
 function updateProgress() {
 
     document.getElementById("sessions").textContent =
@@ -241,24 +405,27 @@ function updateProgress() {
 
     updateChart();
     updateAchievements();
+    renderCalendar();
 }
+
 
 // Update achievements
+
 function updateAchievements() {
 
-    const totalSessions = sessions;
-
     document.getElementById("badge1").innerHTML =
-        totalSessions >= 1 ? "🏆 UNLOCKED" : "🔒 LOCKED";
+        sessions >= 1 ? "🏆 UNLOCKED" : "🔒 LOCKED";
 
     document.getElementById("badge5").innerHTML =
-        totalSessions >= 5 ? "🏆 UNLOCKED" : "🔒 LOCKED";
+        sessions >= 5 ? "🏆 UNLOCKED" : "🔒 LOCKED";
 
     document.getElementById("badge10").innerHTML =
-        totalSessions >= 10 ? "🏆 UNLOCKED" : "🔒 LOCKED";
+        sessions >= 10 ? "🏆 UNLOCKED" : "🔒 LOCKED";
 }
 
+
 // Add training session
+
 function addSession() {
 
     sessions++;
@@ -270,7 +437,9 @@ function addSession() {
     updateProgress();
 }
 
+
 // Add 10 minutes
+
 function addMinutes() {
 
     minutes += 10;
@@ -282,7 +451,9 @@ function addMinutes() {
     updateProgress();
 }
 
+
 // Add training day
+
 function addDay() {
 
     streak++;
@@ -294,7 +465,9 @@ function addDay() {
     updateProgress();
 }
 
+
 // Draw weekly chart
+
 function updateChart() {
 
     const chart = document.getElementById("weeklyChart");
@@ -332,22 +505,120 @@ function updateChart() {
             (value / maxMinutes) * 130
         );
 
-        const dayName = days[date.getDay()];
-
         const column = document.createElement("div");
         column.className = "chart-day";
 
         column.innerHTML = `
             <div class="chart-value">${value}m</div>
             <div class="chart-bar" style="height:${height}px"></div>
-            <small>${dayName}</small>
+            <small>${days[date.getDay()]}</small>
         `;
 
         chart.appendChild(column);
     });
 }
 
+
+// Change calendar month
+
+function changeMonth(direction) {
+
+    calendarDate.setMonth(
+        calendarDate.getMonth() + direction
+    );
+
+    renderCalendar();
+}
+
+
+// Draw training calendar
+
+function renderCalendar() {
+
+    const grid = document.getElementById("calendarGrid");
+
+    const monthTitle = document.getElementById("calendarMonth");
+
+    const year = calendarDate.getFullYear();
+    const month = calendarDate.getMonth();
+
+    const firstDay = new Date(year, month, 1).getDay();
+
+    const totalDays = new Date(year, month + 1, 0).getDate();
+
+    const todayKey = getDateKey(new Date());
+
+    monthTitle.textContent =
+        calendarDate.toLocaleString("en-US", {
+            month: "long",
+            year: "numeric"
+        });
+
+    grid.innerHTML = "";
+
+    const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    weekdays.forEach(day => {
+
+        const heading = document.createElement("div");
+
+        heading.className = "calendar-weekday";
+        heading.textContent = day;
+
+        grid.appendChild(heading);
+    });
+
+    // Empty spaces before first day
+
+    for (let i = 0; i < firstDay; i++) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "calendar-day empty";
+
+        grid.appendChild(empty);
+    }
+
+    // Calendar days
+
+    for (let day = 1; day <= totalDays; day++) {
+
+        const date = new Date(year, month, day);
+
+        const key = getDateKey(date);
+
+        const activity = weeklyActivity[key];
+
+        const hasTraining = activity && (
+            Number(activity.sessions) > 0 ||
+            Number(activity.minutes) > 0 ||
+            Number(activity.days) > 0
+        );
+
+        const cell = document.createElement("div");
+
+        cell.className = "calendar-day";
+
+        if (hasTraining) {
+            cell.classList.add("trained");
+        }
+
+        if (key === todayKey) {
+            cell.classList.add("today");
+        }
+
+        cell.innerHTML = `
+            <span>${day}</span>
+            ${hasTraining ? '<span class="activity-dot">●</span>' : ''}
+        `;
+
+        grid.appendChild(cell);
+    }
+}
+
+
 // Start
+
 updateProgress();
 
 </script>
