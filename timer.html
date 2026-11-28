@@ -13,6 +13,7 @@
 <body>
 
 <header>
+
     <div class="logo">
         BOXING <span>HUB</span>
     </div>
@@ -22,9 +23,12 @@
         <a href="training.html">Training</a>
         <a href="techniques.html">Techniques</a>
         <a href="workouts.html">Workouts</a>
+        <a href="timer.html">Timer</a>
         <a href="ai-coach.html">AI Coach</a>
     </nav>
+
 </header>
+
 
 <main>
 
@@ -32,7 +36,9 @@
 
     <div class="hero-content">
 
-        <p class="tagline">BOXING ROUND TIMER</p>
+        <p class="tagline">
+            BOXING ROUND TIMER
+        </p>
 
         <h1>
             TRAIN WITH<br>
@@ -40,27 +46,41 @@
         </h1>
 
         <p class="description">
-            Use the timer to organize your boxing practice
-            into simple rounds.
+            Practice your boxing rounds with
+            controlled work and rest periods.
         </p>
+
 
         <div class="timer-box">
 
-            <div id="time">03:00</div>
+            <p id="round">
+                ROUND 1
+            </p>
 
-            <p id="status">READY</p>
+            <div id="time">
+                03:00
+            </div>
 
-            <button onclick="startTimer()">
-                START
-            </button>
+            <p id="status">
+                READY
+            </p>
 
-            <button onclick="pauseTimer()">
-                PAUSE
-            </button>
 
-            <button onclick="resetTimer()">
-                RESET
-            </button>
+            <div class="timer-buttons">
+
+                <button onclick="startTimer()">
+                    ▶ START
+                </button>
+
+                <button onclick="pauseTimer()">
+                    ⏸ PAUSE
+                </button>
+
+                <button onclick="resetTimer()">
+                    🔄 RESET
+                </button>
+
+            </div>
 
         </div>
 
@@ -70,25 +90,46 @@
 
 </main>
 
+
 <footer>
-    <p>© 2026 Boxing Hub | Train Hard. Fight Smart.</p>
+
+    <p>
+        © 2026 Boxing Hub | Train Hard. Fight Smart.
+    </p>
+
 </footer>
+
 
 <script>
 
-let totalSeconds = 180;
+let workTime = 180;
+let restTime = 60;
+
+let timeLeft = workTime;
+
+let round = 1;
+
 let timer = null;
+
+let isRest = false;
+
 
 function updateDisplay() {
 
-    let minutes = Math.floor(totalSeconds / 60);
-    let seconds = totalSeconds % 60;
+    let minutes = Math.floor(timeLeft / 60);
+
+    let seconds = timeLeft % 60;
 
     document.getElementById("time").textContent =
         String(minutes).padStart(2, "0") +
         ":" +
         String(seconds).padStart(2, "0");
+
+    document.getElementById("round").textContent =
+        "ROUND " + round;
+
 }
+
 
 function startTimer() {
 
@@ -96,13 +137,15 @@ function startTimer() {
         return;
     }
 
-    document.getElementById("status").textContent = "TRAINING";
+    document.getElementById("status").textContent =
+        isRest ? "REST" : "TRAINING";
+
 
     timer = setInterval(function () {
 
-        if (totalSeconds > 0) {
+        if (timeLeft > 0) {
 
-            totalSeconds--;
+            timeLeft--;
 
             updateDisplay();
 
@@ -112,12 +155,37 @@ function startTimer() {
 
             timer = null;
 
-            document.getElementById("status").textContent = "ROUND COMPLETE";
+
+            if (!isRest) {
+
+                isRest = true;
+
+                timeLeft = restTime;
+
+                document.getElementById("status").textContent =
+                    "REST";
+
+            } else {
+
+                isRest = false;
+
+                round++;
+
+                timeLeft = workTime;
+
+                document.getElementById("status").textContent =
+                    "TRAINING";
+
+            }
+
+            updateDisplay();
 
         }
 
     }, 1000);
+
 }
+
 
 function pauseTimer() {
 
@@ -125,8 +193,11 @@ function pauseTimer() {
 
     timer = null;
 
-    document.getElementById("status").textContent = "PAUSED";
+    document.getElementById("status").textContent =
+        "PAUSED";
+
 }
+
 
 function resetTimer() {
 
@@ -134,12 +205,19 @@ function resetTimer() {
 
     timer = null;
 
-    totalSeconds = 180;
+    round = 1;
+
+    isRest = false;
+
+    timeLeft = workTime;
+
+    document.getElementById("status").textContent =
+        "READY";
 
     updateDisplay();
 
-    document.getElementById("status").textContent = "READY";
 }
+
 
 updateDisplay();
 
