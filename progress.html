@@ -1,56 +1,75 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Progress | Boxing Hub</title>
+
     <link rel="stylesheet" href="style.css">
 
     <style>
         .weekly-chart {
             display: flex;
+            align-items: flex-end;
             justify-content: space-around;
-            align-items: end;
-            gap: 12px;
-            height: 230px;
-            padding: 25px 10px 10px;
+            gap: 10px;
+            min-height: 190px;
+            padding: 20px 10px;
             background: #181818;
-            border-radius: 10px;
+            border-radius: 12px;
         }
 
         .chart-day {
             flex: 1;
-            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 8px;
             min-width: 0;
         }
 
         .chart-bar {
-            width: 100%;
-            max-width: 45px;
+            width: 70%;
+            max-width: 35px;
             min-height: 4px;
-            margin: 0 auto 10px;
             background: #e63946;
             border-radius: 6px 6px 0 0;
-            transition: height 0.4s;
-        }
-
-        .chart-day small {
-            color: #cccccc;
-            font-size: 12px;
+            transition: height 0.3s;
         }
 
         .chart-value {
-            font-size: 11px;
-            margin-bottom: 5px;
+            font-size: 12px;
+            color: white;
+        }
+
+        .chart-day small {
+            color: white;
+        }
+
+        .achievement-card {
+            text-align: center;
+        }
+
+        .achievement-card h2 {
+            color: #e63946;
+        }
+
+        .achievement-status {
+            margin-top: 15px;
+            font-weight: bold;
         }
 
         body.light-mode .weekly-chart {
             background: #eeeeee;
         }
 
+        body.light-mode .chart-value,
         body.light-mode .chart-day small {
-            color: #333333;
+            color: #222;
         }
     </style>
 </head>
@@ -78,30 +97,16 @@
 <main>
 
 <section class="hero">
-    <div class="hero-content">
-        <p class="tagline">BOXING PROGRESS</p>
-
-        <h1>
-            TRACK YOUR<br>
-            <span>PROGRESS.</span>
-        </h1>
-
-        <p class="description">
-            Keep track of your boxing practice
-            and build a consistent training habit.
-        </p>
-    </div>
+    <h1>MY PROGRESS</h1>
+    <p>Track your boxing training journey.</p>
 </section>
 
-<section class="features">
+<section class="container">
 
-    <h2>MY PROGRESS</h2>
-
-    <div class="cards">
+    <div class="grid">
 
         <div class="card">
-            <div class="icon">🥊</div>
-            <h3>Training Sessions</h3>
+            <h2>Training Sessions</h2>
             <p id="sessions">0 sessions completed</p>
             <button class="btn" onclick="addSession()">
                 + ADD SESSION
@@ -109,8 +114,7 @@
         </div>
 
         <div class="card">
-            <div class="icon">⏱️</div>
-            <h3>Training Minutes</h3>
+            <h2>Training Minutes</h2>
             <p id="minutes">0 minutes</p>
             <button class="btn" onclick="addMinutes()">
                 + 10 MINUTES
@@ -118,8 +122,7 @@
         </div>
 
         <div class="card">
-            <div class="icon">🔥</div>
-            <h3>Training Streak</h3>
+            <h2>Training Streak</h2>
             <p id="streak">0 days</p>
             <button class="btn" onclick="addDay()">
                 + TRAINING DAY
@@ -128,17 +131,11 @@
 
     </div>
 
-</section>
-
-<section class="features">
-
-    <h2>WEEKLY TRAINING ACTIVITY</h2>
-
     <div class="card">
+        <h2>WEEKLY TRAINING ACTIVITY</h2>
         <p>Your daily training minutes</p>
 
-        <div class="weekly-chart" id="weeklyChart">
-        </div>
+        <div class="weekly-chart" id="weeklyChart"></div>
 
         <p style="text-align:center; margin-top:15px;">
             <span style="color:#e63946;">■</span>
@@ -148,41 +145,70 @@
 
 </section>
 
+<section class="container">
+
+    <h2 style="color:#e63946; margin-bottom:20px;">
+        🏆 TRAINING ACHIEVEMENTS
+    </h2>
+
+    <div class="grid">
+
+        <div class="card achievement-card">
+            <h2>🥉 First Session</h2>
+            <p>Complete your first training session.</p>
+            <h3 class="achievement-status" id="badge1">
+                🔒 LOCKED
+            </h3>
+        </div>
+
+        <div class="card achievement-card">
+            <h2>🥈 5 Sessions</h2>
+            <p>Complete 5 training sessions.</p>
+            <h3 class="achievement-status" id="badge5">
+                🔒 LOCKED
+            </h3>
+        </div>
+
+        <div class="card achievement-card">
+            <h2>🥇 10 Sessions</h2>
+            <p>Complete 10 training sessions.</p>
+            <h3 class="achievement-status" id="badge10">
+                🔒 LOCKED
+            </h3>
+        </div>
+
+    </div>
+
+</section>
+
 </main>
 
 <footer>
-    <p>© 2026 Boxing Hub | Train Hard. Fight Smart.</p>
+    <p>© 2026 Boxing Hub. Keep Training!</p>
 </footer>
 
 <script>
 
-// Load saved statistics
+// Get saved statistics
 let sessions = Number(localStorage.getItem("sessions")) || 0;
 let minutes = Number(localStorage.getItem("minutes")) || 0;
 let streak = Number(localStorage.getItem("streak")) || 0;
 
-// Get local date
+let weeklyActivity =
+    JSON.parse(localStorage.getItem("boxingWeeklyActivity")) || {};
+
+// Get date key
 function getDateKey(date) {
     const year = date.getFullYear();
     const month = String(date.getMonth() + 1).padStart(2, "0");
     const day = String(date.getDate()).padStart(2, "0");
 
-    return year + "-" + month + "-" + day;
-}
-
-// Load weekly activity
-let weeklyActivity = {};
-
-try {
-    weeklyActivity = JSON.parse(
-        localStorage.getItem("boxingWeeklyActivity")
-    ) || {};
-} catch (error) {
-    weeklyActivity = {};
+    return `${year}-${month}-${day}`;
 }
 
 // Save daily activity
 function saveDailyActivity(type, amount) {
+
     const today = getDateKey(new Date());
 
     if (!weeklyActivity[today]) {
@@ -203,6 +229,7 @@ function saveDailyActivity(type, amount) {
 
 // Update statistics
 function updateProgress() {
+
     document.getElementById("sessions").textContent =
         sessions + " sessions completed";
 
@@ -213,10 +240,27 @@ function updateProgress() {
         streak + " days";
 
     updateChart();
+    updateAchievements();
+}
+
+// Update achievements
+function updateAchievements() {
+
+    const totalSessions = sessions;
+
+    document.getElementById("badge1").innerHTML =
+        totalSessions >= 1 ? "🏆 UNLOCKED" : "🔒 LOCKED";
+
+    document.getElementById("badge5").innerHTML =
+        totalSessions >= 5 ? "🏆 UNLOCKED" : "🔒 LOCKED";
+
+    document.getElementById("badge10").innerHTML =
+        totalSessions >= 10 ? "🏆 UNLOCKED" : "🔒 LOCKED";
 }
 
 // Add training session
 function addSession() {
+
     sessions++;
 
     localStorage.setItem("sessions", sessions);
@@ -228,6 +272,7 @@ function addSession() {
 
 // Add 10 minutes
 function addMinutes() {
+
     minutes += 10;
 
     localStorage.setItem("minutes", minutes);
@@ -239,6 +284,7 @@ function addMinutes() {
 
 // Add training day
 function addDay() {
+
     streak++;
 
     localStorage.setItem("streak", streak);
@@ -250,15 +296,16 @@ function addDay() {
 
 // Draw weekly chart
 function updateChart() {
+
     const chart = document.getElementById("weeklyChart");
 
     const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
     const today = new Date();
-
     const dates = [];
 
     for (let i = 6; i >= 0; i--) {
+
         const date = new Date(today);
         date.setDate(today.getDate() - i);
 
@@ -266,7 +313,9 @@ function updateChart() {
     }
 
     const values = dates.map(date => {
+
         const key = getDateKey(date);
+
         return Number(weeklyActivity[key]?.minutes) || 0;
     });
 
@@ -275,6 +324,7 @@ function updateChart() {
     chart.innerHTML = "";
 
     dates.forEach((date, index) => {
+
         const value = values[index];
 
         const height = Math.max(
@@ -289,9 +339,7 @@ function updateChart() {
 
         column.innerHTML = `
             <div class="chart-value">${value}m</div>
-            <div class="chart-bar"
-                 style="height:${height}px">
-            </div>
+            <div class="chart-bar" style="height:${height}px"></div>
             <small>${dayName}</small>
         `;
 
