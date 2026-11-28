@@ -11,57 +11,89 @@
 
 <header>
     <h1>Boxing Hub</h1>
+
     <nav>
         <a href="index.html">Home</a>
         <a href="training.html">Training</a>
+        <a href="techniques.html">Techniques</a>
+        <a href="workouts.html">Workouts</a>
+        <a href="timer.html">Timer</a>
+        <a href="ai-coach.html">AI Coach</a>
         <a href="progress.html">Progress</a>
         <a href="settings.html">Settings</a>
     </nav>
 </header>
 
 <main class="container">
+
     <h1>Settings ⚙️</h1>
 
     <section class="card">
         <h2>Appearance</h2>
         <p>Change your website theme.</p>
-        <button class="btn" onclick="toggleTheme()">Toggle Dark / Light Mode</button>
+
+        <button class="btn" onclick="toggleTheme()">
+            Toggle Dark / Light Mode
+        </button>
     </section>
 
     <section class="card">
         <h2>Progress</h2>
         <p>Reset your saved training progress.</p>
-        <button class="btn" onclick="resetProgress()">Reset Progress</button>
+
+        <button class="btn" onclick="resetProgress()">
+            Reset Progress
+        </button>
     </section>
 
     <section class="card">
         <h2>About Boxing Hub</h2>
-        <p>Boxing Hub helps beginners learn boxing basics, practice safely, and track their training progress.</p>
+
+        <p>
+            Boxing Hub helps beginners learn boxing basics,
+            practice safely, and track their training progress.
+        </p>
     </section>
+
 </main>
 
 <script>
-function toggleTheme()
-alert("Button is working!");{
+
+// Toggle Dark / Light Mode
+function toggleTheme() {
+
     document.body.classList.toggle("light-mode");
-    localStorage.setItem(
-        "boxingTheme",
-        document.body.classList.contains("light-mode") ? "light" : "dark"
-    );
+
+    const currentTheme =
+        document.body.classList.contains("light-mode")
+        ? "light"
+        : "dark";
+
+    localStorage.setItem("boxingTheme", currentTheme);
 }
 
+// Load saved theme
 if (localStorage.getItem("boxingTheme") === "light") {
     document.body.classList.add("light-mode");
 }
 
+// Reset Progress
 function resetProgress() {
-    if (confirm("Are you sure you want to reset your progress?")) {
+
+    const confirmReset = confirm(
+        "Are you sure you want to reset your progress?"
+    );
+
+    if (confirmReset) {
+
         localStorage.removeItem("boxingSessions");
         localStorage.removeItem("boxingMinutes");
         localStorage.removeItem("boxingStreak");
+
         alert("Progress reset successfully!");
     }
 }
+
 </script>
 
 </body>
