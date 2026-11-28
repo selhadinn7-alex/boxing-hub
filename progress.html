@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Progress | Boxing Hub</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        BOXING <span>HUB</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="training.html">Training</a>
+        <a href="techniques.html">Techniques</a>
+        <a href="workouts.html">Workouts</a>
+        <a href="timer.html">Timer</a>
+        <a href="ai-coach.html">AI Coach</a>
+        <a href="progress.html">Progress</a>
+    </nav>
+
+</header>
+
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="tagline">
+            BOXING PROGRESS
+        </p>
+
+        <h1>
+            TRACK YOUR<br>
+            <span>PROGRESS.</span>
+        </h1>
+
+        <p class="description">
+            Keep track of your boxing practice
+            and build a consistent training habit.
+        </p>
+
+    </div>
+
+</section>
+
+
+<section class="features">
+
+    <h2>MY PROGRESS</h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <div class="icon">🥊</div>
+
+            <h3>Training Sessions</h3>
+
+            <p id="sessions">
+                0 sessions completed
+            </p>
+
+            <button
+                onclick="addSession()"
+                style="
+                    padding:14px 25px;
+                    background:#e63946;
+                    color:white;
+                    border:none;
+                    border-radius:5px;
+                    cursor:pointer;
+                    font-weight:bold;
+                "
+            >
+                + ADD SESSION
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">⏱️</div>
+
+            <h3>Training Minutes</h3>
+
+            <p id="minutes">
+                0 minutes
+            </p>
+
+            <button
+                onclick="addMinutes()"
+                style="
+                    padding:14px 25px;
+                    background:#e63946;
+                    color:white;
+                    border:none;
+                    border-radius:5px;
+                    cursor:pointer;
+                    font-weight:bold;
+                "
+            >
+                + 10 MINUTES
+            </button>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="icon">🔥</div>
+
+            <h3>Training Streak</h3>
+
+            <p id="streak">
+                0 days
+            </p>
+
+            <button
+                onclick="addDay()"
+                style="
+                    padding:14px 25px;
+                    background:#e63946;
+                    color:white;
+                    border:none;
+                    border-radius:5px;
+                    cursor:pointer;
+                    font-weight:bold;
+                "
+            >
+                + TRAINING DAY
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    <p>
+        © 2026 Boxing Hub | Train Hard. Fight Smart.
+    </p>
+
+</footer>
+
+
+<script>
+
+let sessions =
+    Number(localStorage.getItem("sessions")) || 0;
+
+let minutes =
+    Number(localStorage.getItem("minutes")) || 0;
+
+let streak =
+    Number(localStorage.getItem("streak")) || 0;
+
+
+function updateProgress() {
+
+    document.getElementById("sessions").textContent =
+        sessions + " sessions completed";
+
+    document.getElementById("minutes").textContent =
+        minutes + " minutes";
+
+    document.getElementById("streak").textContent =
+        streak + " days";
+}
+
+
+function addSession() {
+
+    sessions++;
+
+    localStorage.setItem("sessions", sessions);
+
+    updateProgress();
+}
+
+
+function addMinutes() {
+
+    minutes += 10;
+
+    localStorage.setItem("minutes", minutes);
+
+    updateProgress();
+}
+
+
+function addDay() {
+
+    streak++;
+
+    localStorage.setItem("streak", streak);
+
+    updateProgress();
+}
+
+
+updateProgress();
+
+</script>
+
+</body>
+
+</html>
