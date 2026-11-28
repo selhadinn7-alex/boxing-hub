@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Coach | Boxing Hub</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        BOXING <span>HUB</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="training.html">Training</a>
+        <a href="techniques.html">Techniques</a>
+        <a href="workouts.html">Workouts</a>
+        <a href="ai-coach.html">AI Coach</a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="tagline">AI BOXING COACH</p>
+
+        <h1>
+            YOUR PERSONAL<br>
+            <span>BOXING COACH.</span>
+        </h1>
+
+        <p class="description">
+            Get boxing training guidance, technique explanations
+            and workout ideas with your AI coach.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <h2>AI COACH</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <div class="icon">🤖</div>
+
+            <h3>Ask Your Coach</h3>
+
+            <p>
+                Ask questions about boxing basics,
+                training and technique.
+            </p>
+
+            <br>
+
+            <input
+                type="text"
+                id="question"
+                placeholder="Ask your boxing question..."
+                style="width:100%; padding:12px; border-radius:5px; border:none;"
+            >
+
+            <br><br>
+
+            <button
+                onclick="askCoach()"
+                style="padding:12px 25px; background:#e63946; color:white; border:none; border-radius:5px; cursor:pointer;"
+            >
+                ASK COACH
+            </button>
+
+            <p id="answer" style="margin-top:20px;"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>© 2026 Boxing Hub | Train Hard. Fight Smart.</p>
+</footer>
+
+<script>
+
+function askCoach() {
+
+    const question = document.getElementById("question").value;
+    const answer = document.getElementById("answer");
+
+    if (question.trim() === "") {
+
+        answer.textContent = "Please enter a question.";
+
+        return;
+    }
+
+    answer.textContent =
+        "AI Coach: Great question! Keep practicing the basics, focus on good technique and train safely.";
+
+}
+
+</script>
+
+</body>
+
+</html>
