@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | Boxing Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Boxing Hub</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="training.html">Training</a>
+        <a href="progress.html">Progress</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+</header>
+
+<main class="container">
+    <h1>Settings ⚙️</h1>
+
+    <section class="card">
+        <h2>Appearance</h2>
+        <p>Change your website theme.</p>
+        <button class="btn" onclick="toggleTheme()">Toggle Dark / Light Mode</button>
+    </section>
+
+    <section class="card">
+        <h2>Progress</h2>
+        <p>Reset your saved training progress.</p>
+        <button class="btn" onclick="resetProgress()">Reset Progress</button>
+    </section>
+
+    <section class="card">
+        <h2>About Boxing Hub</h2>
+        <p>Boxing Hub helps beginners learn boxing basics, practice safely, and track their training progress.</p>
+    </section>
+</main>
+
+<script>
+function toggleTheme() {
+    document.body.classList.toggle("light-mode");
+    localStorage.setItem(
+        "boxingTheme",
+        document.body.classList.contains("light-mode") ? "light" : "dark"
+    );
+}
+
+if (localStorage.getItem("boxingTheme") === "light") {
+    document.body.classList.add("light-mode");
+}
+
+function resetProgress() {
+    if (confirm("Are you sure you want to reset your progress?")) {
+        localStorage.removeItem("boxingSessions");
+        localStorage.removeItem("boxingMinutes");
+        localStorage.removeItem("boxingStreak");
+        alert("Progress reset successfully!");
+    }
+}
+</script>
+
+</body>
+</html>
