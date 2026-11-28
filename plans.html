@@ -24,7 +24,6 @@
             height: 100%;
             width: 0%;
             background: #16a34a;
-            border-radius: 20px;
             transition: width 0.3s ease;
         }
 
@@ -35,16 +34,26 @@
 
         #saveMessage {
             color: #16a34a;
-            margin-top: 12px;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #555;
+        }
+
+        .history-result {
+            color: #16a34a;
+            font-weight: bold;
         }
     </style>
-
 </head>
 
 <body>
 
 <header>
-
     <div class="logo">
         BOXING <span>HUB</span>
     </div>
@@ -56,21 +65,16 @@
         <a href="progress.html">Progress</a>
         <a href="plans.html">Plans</a>
     </nav>
-
 </header>
 
 <main class="container">
 
     <h1>TRAINING PLANS</h1>
-
     <p>Build your boxing fitness step by step.</p>
 
     <section class="card">
-
         <h2>🥊 Beginner Plan</h2>
-
         <p>A gentle introduction to boxing fitness.</p>
-
         <ul>
             <li>Warm-up — 5 minutes</li>
             <li>Boxing stance practice — 3 minutes</li>
@@ -78,13 +82,10 @@
             <li>Footwork practice — 3 minutes</li>
             <li>Cool-down — 5 minutes</li>
         </ul>
-
     </section>
 
     <section class="card">
-
         <h2>📅 Weekly Schedule</h2>
-
         <ul>
             <li>Monday — Basic boxing movements</li>
             <li>Tuesday — Light shadow boxing</li>
@@ -94,65 +95,42 @@
             <li>Saturday — Review what you learned</li>
             <li>Sunday — Rest</li>
         </ul>
-
     </section>
 
     <section class="card">
-
         <h2>✅ Daily Checklist</h2>
 
-        <label>
-            <input type="checkbox">
-            Warm-up completed
-        </label>
-
+        <label><input type="checkbox"> Warm-up completed</label>
         <br>
 
-        <label>
-            <input type="checkbox">
-            Practiced boxing stance
-        </label>
-
+        <label><input type="checkbox"> Practiced boxing stance</label>
         <br>
 
-        <label>
-            <input type="checkbox">
-            Practiced footwork
-        </label>
-
+        <label><input type="checkbox"> Practiced footwork</label>
         <br>
 
-        <label>
-            <input type="checkbox">
-            Shadow boxing completed
-        </label>
-
+        <label><input type="checkbox"> Shadow boxing completed</label>
         <br>
 
-        <label>
-            <input type="checkbox">
-            Cool-down completed
-        </label>
+        <label><input type="checkbox"> Cool-down completed</label>
 
         <p id="saveMessage">Your checklist is ready.</p>
-
     </section>
 
     <section class="card">
-
         <h2>📊 DAILY TRAINING PROGRESS</h2>
 
         <h3 id="progressText">0%</h3>
 
         <div
             class="training-progress"
+            id="progressBar"
             role="progressbar"
             aria-label="Daily training completion"
             aria-valuemin="0"
             aria-valuemax="100"
-            aria-valuenow="0"
-            id="progressBar"
-        >
+            aria-valuenow="0">
+
             <div
                 class="training-progress-fill"
                 id="progressFill">
@@ -160,7 +138,15 @@
         </div>
 
         <p id="taskCount">0 of 5 tasks completed</p>
+    </section>
 
+    <section class="card">
+        <h2>📅 TRAINING HISTORY</h2>
+        <p>Your recent daily training records.</p>
+
+        <div id="historyList">
+            No training history yet.
+        </div>
     </section>
 
     <p>
@@ -176,30 +162,80 @@ const checklist = document.querySelectorAll(
     'input[type="checkbox"]'
 );
 
-const savedTasks = JSON.parse(
-    localStorage.getItem("boxingDailyChecklist") || "[]"
-);
+const today = new Date();
+
+function getDateKey(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
+
+    return `${year}-${month}-${day}`;
+}
+
+const todayKey = getDateKey(today);
+const dailyStorageKey = "boxingChecklist_" + todayKey;
+
+// Load today's checklist.
+// If this is the first use of the new system,
+// keep the previously saved checklist.
+const savedToday = localStorage.getItem(dailyStorageKey);
+
+let savedTasks;
+
+if (savedToday !== null) {
+    savedTasks = JSON.parse(savedToday);
+} else {
+    savedTasks = JSON.parse(
+        localStorage.getItem("boxingDailyChecklist") || "[]"
+    );
+
+    localStorage.setItem(
+        dailyStorageKey,
+        JSON.stringify(savedTasks)
+    );
+}
 
 const progressText = document.getElementById("progressText");
 const progressFill = document.getElementById("progressFill");
 const progressBar = document.getElementById("progressBar");
 const taskCount = document.getElementById("taskCount");
 const saveMessage = document.getElementById("saveMessage");
+const historyList = document.getElementById("historyList");
+
+let history = JSON.parse(
+    localStorage.getItem("boxingTrainingHistory") || "{}"
+);
+
+function saveHistory() {
+
+    const completed = Array.from(checklist).filter(
+        item => item.checked
+    ).length;
+
+    history[todayKey] = {
+        completed: completed,
+        total: checklist.length
+    };
+
+    localStorage.setItem(
+        "boxingTrainingHistory",
+        JSON.stringify(history)
+    );
+}
 
 function updateProgress() {
 
     const completed = Array.from(checklist).filter(
-        checkbox => checkbox.checked
+        item => item.checked
     ).length;
 
     const total = checklist.length;
 
-    const percentage = total === 0
-        ? 0
-        : Math.round((completed / total) * 100);
+    const percentage = Math.round(
+        (completed / total) * 100
+    );
 
     progressText.textContent = percentage + "%";
-
     progressFill.style.width = percentage + "%";
 
     progressBar.setAttribute(
@@ -209,6 +245,50 @@ function updateProgress() {
 
     taskCount.textContent =
         completed + " of " + total + " tasks completed";
+}
+
+function renderHistory() {
+
+    const dates = Object.keys(history).sort().reverse();
+
+    if (dates.length === 0) {
+        historyList.textContent = "No training history yet.";
+        return;
+    }
+
+    historyList.innerHTML = "";
+
+    dates.slice(0, 10).forEach(dateKey => {
+
+        const record = history[dateKey];
+
+        const item = document.createElement("div");
+        item.className = "history-item";
+
+        const dateText = document.createElement("span");
+        const resultText = document.createElement("span");
+
+        const date = new Date(dateKey + "T12:00:00");
+
+        dateText.textContent = date.toLocaleDateString(
+            "en-US",
+            {
+                year: "numeric",
+                month: "short",
+                day: "numeric"
+            }
+        );
+
+        resultText.className = "history-result";
+
+        resultText.textContent =
+            record.completed + "/" + record.total;
+
+        item.appendChild(dateText);
+        item.appendChild(resultText);
+
+        historyList.appendChild(item);
+    });
 }
 
 checklist.forEach((checkbox, index) => {
@@ -222,20 +302,29 @@ checklist.forEach((checkbox, index) => {
         );
 
         localStorage.setItem(
+            dailyStorageKey,
+            JSON.stringify(currentTasks)
+        );
+
+        // Keep the old key for compatibility.
+        localStorage.setItem(
             "boxingDailyChecklist",
             JSON.stringify(currentTasks)
         );
 
+        saveHistory();
+        updateProgress();
+        renderHistory();
+
         saveMessage.textContent =
             "Checklist saved successfully!";
-
-        updateProgress();
-
     });
-
 });
 
+// Record today's current progress.
+saveHistory();
 updateProgress();
+renderHistory();
 
 </script>
 
