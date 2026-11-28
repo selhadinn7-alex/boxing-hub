@@ -1,16 +1,24 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Training Plans | Boxing Hub</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <header>
-    <div class="logo">BOXING <span>HUB</span></div>
+
+    <div class="logo">
+        BOXING <span>HUB</span>
+    </div>
+
     <nav>
         <a href="index.html">Home</a>
         <a href="training.html">Training</a>
@@ -18,15 +26,21 @@
         <a href="progress.html">Progress</a>
         <a href="plans.html">Plans</a>
     </nav>
+
 </header>
 
 <main class="container">
+
     <h1>TRAINING PLANS</h1>
+
     <p>Build your boxing fitness step by step.</p>
 
     <section class="card">
+
         <h2>🥊 Beginner Plan</h2>
+
         <p>A gentle introduction to boxing fitness.</p>
+
         <ul>
             <li>Warm-up — 5 minutes</li>
             <li>Boxing stance practice — 3 minutes</li>
@@ -34,10 +48,13 @@
             <li>Footwork practice — 3 minutes</li>
             <li>Cool-down — 5 minutes</li>
         </ul>
+
     </section>
 
     <section class="card">
+
         <h2>📅 Weekly Schedule</h2>
+
         <ul>
             <li>Monday — Basic boxing movements</li>
             <li>Tuesday — Light shadow boxing</li>
@@ -47,19 +64,89 @@
             <li>Saturday — Review what you learned</li>
             <li>Sunday — Rest</li>
         </ul>
+
     </section>
 
     <section class="card">
+
         <h2>✅ Daily Checklist</h2>
-        <label><input type="checkbox"> Warm-up completed</label><br>
-        <label><input type="checkbox"> Practiced boxing stance</label><br>
-        <label><input type="checkbox"> Practiced footwork</label><br>
-        <label><input type="checkbox"> Shadow boxing completed</label><br>
-        <label><input type="checkbox"> Cool-down completed</label>
+
+        <label>
+            <input type="checkbox">
+            Warm-up completed
+        </label>
+
+        <br>
+
+        <label>
+            <input type="checkbox">
+            Practiced boxing stance
+        </label>
+
+        <br>
+
+        <label>
+            <input type="checkbox">
+            Practiced footwork
+        </label>
+
+        <br>
+
+        <label>
+            <input type="checkbox">
+            Shadow boxing completed
+        </label>
+
+        <br>
+
+        <label>
+            <input type="checkbox">
+            Cool-down completed
+        </label>
+
+        <p id="saveMessage">Your checklist is ready.</p>
+
     </section>
 
-    <p>Train safely, take rest days, and practice contact boxing only with a qualified coach and proper supervision.</p>
+    <p>
+        Train safely, take rest days, and practice contact boxing
+        only with a qualified coach and proper supervision.
+    </p>
+
 </main>
+
+<script>
+
+const checklist = document.querySelectorAll(
+    'input[type="checkbox"]'
+);
+
+const savedTasks = JSON.parse(
+    localStorage.getItem("boxingDailyChecklist") || "[]"
+);
+
+checklist.forEach((checkbox, index) => {
+
+    checkbox.checked = savedTasks[index] || false;
+
+    checkbox.addEventListener("change", () => {
+
+        const currentTasks = Array.from(checklist).map(
+            item => item.checked
+        );
+
+        localStorage.setItem(
+            "boxingDailyChecklist",
+            JSON.stringify(currentTasks)
+        );
+
+        document.getElementById("saveMessage").textContent =
+            "Checklist saved successfully!";
+    });
+
+});
+
+</script>
 
 </body>
 </html>
