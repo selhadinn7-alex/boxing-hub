@@ -9,6 +9,36 @@
     <title>Training Plans | Boxing Hub</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .training-progress {
+            width: 100%;
+            height: 14px;
+            background: #333;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 15px 0;
+        }
+
+        .training-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #16a34a;
+            border-radius: 20px;
+            transition: width 0.3s ease;
+        }
+
+        #progressText {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        #saveMessage {
+            color: #16a34a;
+            margin-top: 12px;
+        }
+    </style>
+
 </head>
 
 <body>
@@ -108,6 +138,31 @@
 
     </section>
 
+    <section class="card">
+
+        <h2>📊 DAILY TRAINING PROGRESS</h2>
+
+        <h3 id="progressText">0%</h3>
+
+        <div
+            class="training-progress"
+            role="progressbar"
+            aria-label="Daily training completion"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+            id="progressBar"
+        >
+            <div
+                class="training-progress-fill"
+                id="progressFill">
+            </div>
+        </div>
+
+        <p id="taskCount">0 of 5 tasks completed</p>
+
+    </section>
+
     <p>
         Train safely, take rest days, and practice contact boxing
         only with a qualified coach and proper supervision.
@@ -125,6 +180,37 @@ const savedTasks = JSON.parse(
     localStorage.getItem("boxingDailyChecklist") || "[]"
 );
 
+const progressText = document.getElementById("progressText");
+const progressFill = document.getElementById("progressFill");
+const progressBar = document.getElementById("progressBar");
+const taskCount = document.getElementById("taskCount");
+const saveMessage = document.getElementById("saveMessage");
+
+function updateProgress() {
+
+    const completed = Array.from(checklist).filter(
+        checkbox => checkbox.checked
+    ).length;
+
+    const total = checklist.length;
+
+    const percentage = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
+    progressText.textContent = percentage + "%";
+
+    progressFill.style.width = percentage + "%";
+
+    progressBar.setAttribute(
+        "aria-valuenow",
+        percentage
+    );
+
+    taskCount.textContent =
+        completed + " of " + total + " tasks completed";
+}
+
 checklist.forEach((checkbox, index) => {
 
     checkbox.checked = savedTasks[index] || false;
@@ -140,11 +226,16 @@ checklist.forEach((checkbox, index) => {
             JSON.stringify(currentTasks)
         );
 
-        document.getElementById("saveMessage").textContent =
+        saveMessage.textContent =
             "Checklist saved successfully!";
+
+        updateProgress();
+
     });
 
 });
+
+updateProgress();
 
 </script>
 
