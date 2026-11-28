@@ -1,19 +1,63 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Progress | Boxing Hub</title>
-
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        .weekly-chart {
+            display: flex;
+            justify-content: space-around;
+            align-items: end;
+            gap: 12px;
+            height: 230px;
+            padding: 25px 10px 10px;
+            background: #181818;
+            border-radius: 10px;
+        }
+
+        .chart-day {
+            flex: 1;
+            text-align: center;
+            min-width: 0;
+        }
+
+        .chart-bar {
+            width: 100%;
+            max-width: 45px;
+            min-height: 4px;
+            margin: 0 auto 10px;
+            background: #e63946;
+            border-radius: 6px 6px 0 0;
+            transition: height 0.4s;
+        }
+
+        .chart-day small {
+            color: #cccccc;
+            font-size: 12px;
+        }
+
+        .chart-value {
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        body.light-mode .weekly-chart {
+            background: #eeeeee;
+        }
+
+        body.light-mode .chart-day small {
+            color: #333333;
+        }
+    </style>
 </head>
 
 <body>
 
 <header>
-
     <div class="logo">
         BOXING <span>HUB</span>
     </div>
@@ -26,20 +70,16 @@
         <a href="timer.html">Timer</a>
         <a href="ai-coach.html">AI Coach</a>
         <a href="progress.html">Progress</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="settings.html">Settings</a>
     </nav>
-
 </header>
-
 
 <main>
 
 <section class="hero">
-
     <div class="hero-content">
-
-        <p class="tagline">
-            BOXING PROGRESS
-        </p>
+        <p class="tagline">BOXING PROGRESS</p>
 
         <h1>
             TRACK YOUR<br>
@@ -50,11 +90,8 @@
             Keep track of your boxing practice
             and build a consistent training habit.
         </p>
-
     </div>
-
 </section>
-
 
 <section class="features">
 
@@ -63,118 +100,109 @@
     <div class="cards">
 
         <div class="card">
-
             <div class="icon">🥊</div>
-
             <h3>Training Sessions</h3>
-
-            <p id="sessions">
-                0 sessions completed
-            </p>
-
-            <button
-                onclick="addSession()"
-                style="
-                    padding:14px 25px;
-                    background:#e63946;
-                    color:white;
-                    border:none;
-                    border-radius:5px;
-                    cursor:pointer;
-                    font-weight:bold;
-                "
-            >
+            <p id="sessions">0 sessions completed</p>
+            <button class="btn" onclick="addSession()">
                 + ADD SESSION
             </button>
-
         </div>
 
-
         <div class="card">
-
             <div class="icon">⏱️</div>
-
             <h3>Training Minutes</h3>
-
-            <p id="minutes">
-                0 minutes
-            </p>
-
-            <button
-                onclick="addMinutes()"
-                style="
-                    padding:14px 25px;
-                    background:#e63946;
-                    color:white;
-                    border:none;
-                    border-radius:5px;
-                    cursor:pointer;
-                    font-weight:bold;
-                "
-            >
+            <p id="minutes">0 minutes</p>
+            <button class="btn" onclick="addMinutes()">
                 + 10 MINUTES
             </button>
-
         </div>
 
-
         <div class="card">
-
             <div class="icon">🔥</div>
-
             <h3>Training Streak</h3>
-
-            <p id="streak">
-                0 days
-            </p>
-
-            <button
-                onclick="addDay()"
-                style="
-                    padding:14px 25px;
-                    background:#e63946;
-                    color:white;
-                    border:none;
-                    border-radius:5px;
-                    cursor:pointer;
-                    font-weight:bold;
-                "
-            >
+            <p id="streak">0 days</p>
+            <button class="btn" onclick="addDay()">
                 + TRAINING DAY
             </button>
-
         </div>
 
     </div>
 
 </section>
 
+<section class="features">
+
+    <h2>WEEKLY TRAINING ACTIVITY</h2>
+
+    <div class="card">
+        <p>Your daily training minutes</p>
+
+        <div class="weekly-chart" id="weeklyChart">
+        </div>
+
+        <p style="text-align:center; margin-top:15px;">
+            <span style="color:#e63946;">■</span>
+            Training Minutes
+        </p>
+    </div>
+
+</section>
+
 </main>
 
-
 <footer>
-
-    <p>
-        © 2026 Boxing Hub | Train Hard. Fight Smart.
-    </p>
-
+    <p>© 2026 Boxing Hub | Train Hard. Fight Smart.</p>
 </footer>
-
 
 <script>
 
-let sessions =
-    Number(localStorage.getItem("sessions")) || 0;
+// Load saved statistics
+let sessions = Number(localStorage.getItem("sessions")) || 0;
+let minutes = Number(localStorage.getItem("minutes")) || 0;
+let streak = Number(localStorage.getItem("streak")) || 0;
 
-let minutes =
-    Number(localStorage.getItem("minutes")) || 0;
+// Get local date
+function getDateKey(date) {
+    const year = date.getFullYear();
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const day = String(date.getDate()).padStart(2, "0");
 
-let streak =
-    Number(localStorage.getItem("streak")) || 0;
+    return year + "-" + month + "-" + day;
+}
 
+// Load weekly activity
+let weeklyActivity = {};
 
+try {
+    weeklyActivity = JSON.parse(
+        localStorage.getItem("boxingWeeklyActivity")
+    ) || {};
+} catch (error) {
+    weeklyActivity = {};
+}
+
+// Save daily activity
+function saveDailyActivity(type, amount) {
+    const today = getDateKey(new Date());
+
+    if (!weeklyActivity[today]) {
+        weeklyActivity[today] = {
+            minutes: 0,
+            sessions: 0,
+            days: 0
+        };
+    }
+
+    weeklyActivity[today][type] += amount;
+
+    localStorage.setItem(
+        "boxingWeeklyActivity",
+        JSON.stringify(weeklyActivity)
+    );
+}
+
+// Update statistics
 function updateProgress() {
-
     document.getElementById("sessions").textContent =
         sessions + " sessions completed";
 
@@ -183,43 +211,98 @@ function updateProgress() {
 
     document.getElementById("streak").textContent =
         streak + " days";
+
+    updateChart();
 }
 
-
+// Add training session
 function addSession() {
-
     sessions++;
 
     localStorage.setItem("sessions", sessions);
 
+    saveDailyActivity("sessions", 1);
+
     updateProgress();
 }
 
-
+// Add 10 minutes
 function addMinutes() {
-
     minutes += 10;
 
     localStorage.setItem("minutes", minutes);
 
+    saveDailyActivity("minutes", 10);
+
     updateProgress();
 }
 
-
+// Add training day
 function addDay() {
-
     streak++;
 
     localStorage.setItem("streak", streak);
 
+    saveDailyActivity("days", 1);
+
     updateProgress();
 }
 
+// Draw weekly chart
+function updateChart() {
+    const chart = document.getElementById("weeklyChart");
 
+    const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+    const today = new Date();
+
+    const dates = [];
+
+    for (let i = 6; i >= 0; i--) {
+        const date = new Date(today);
+        date.setDate(today.getDate() - i);
+
+        dates.push(date);
+    }
+
+    const values = dates.map(date => {
+        const key = getDateKey(date);
+        return Number(weeklyActivity[key]?.minutes) || 0;
+    });
+
+    const maxMinutes = Math.max(...values, 30);
+
+    chart.innerHTML = "";
+
+    dates.forEach((date, index) => {
+        const value = values[index];
+
+        const height = Math.max(
+            value > 0 ? 8 : 4,
+            (value / maxMinutes) * 130
+        );
+
+        const dayName = days[date.getDay()];
+
+        const column = document.createElement("div");
+        column.className = "chart-day";
+
+        column.innerHTML = `
+            <div class="chart-value">${value}m</div>
+            <div class="chart-bar"
+                 style="height:${height}px">
+            </div>
+            <small>${dayName}</small>
+        `;
+
+        chart.appendChild(column);
+    });
+}
+
+// Start
 updateProgress();
 
 </script>
 
 </body>
-
 </html>
