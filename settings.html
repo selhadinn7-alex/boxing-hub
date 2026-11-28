@@ -1,63 +1,89 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Settings | Boxing Hub</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
 <header>
-    <h1>Boxing Hub</h1>
-    
-<nav>
-    <a href="index.html">Home</a>
-    <a href="training.html">Training</a>
-    <a href="techniques.html">Techniques</a>
-    <a href="plans.html">Plans</a>
-    <a href="workouts.html">Workouts</a>
-    <a href="timer.html">Timer</a>
-    <a href="ai-coach.html">AI Coach</a>
-    <a href="progress.html">Progress</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="settings.html">Settings</a>
-</nav>
+
+    <div class="logo">
+        BOXING <span>HUB</span>
+    </div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="training.html">Training</a>
+        <a href="techniques.html">Techniques</a>
+        <a href="plans.html">Plans</a>
+        <a href="workouts.html">Workouts</a>
+        <a href="timer.html">Timer</a>
+        <a href="ai-coach.html">AI Coach</a>
+        <a href="progress.html">Progress</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+
 </header>
 
 <main class="container">
 
-    <h1>Settings ⚙️</h1>
+    <section class="hero">
+        <h1>SETTINGS</h1>
+        <p>Customize your Boxing Hub experience.</p>
+    </section>
 
     <section class="card">
-        <h2>Appearance</h2>
-        <p>Change your website theme.</p>
 
-        <button class="btn" onclick="toggleTheme()">
+        <h2>Appearance</h2>
+
+        <p>Change between Dark Mode and Light Mode.</p>
+
+        <button onclick="toggleTheme()">
             Toggle Dark / Light Mode
         </button>
+
     </section>
 
     <section class="card">
-        <h2>Progress</h2>
-        <p>Reset your saved training progress.</p>
 
-        <button class="btn" onclick="resetProgress()">
+        <h2>Progress Management</h2>
+
+        <p>
+            Reset your saved training sessions, minutes,
+            streak, weekly activity, and training history.
+        </p>
+
+        <button onclick="resetProgress()">
             Reset Progress
         </button>
+
     </section>
 
     <section class="card">
+
         <h2>About Boxing Hub</h2>
 
         <p>
             Boxing Hub helps beginners learn boxing basics,
             practice safely, and track their training progress.
         </p>
+
     </section>
 
 </main>
+
+<footer>
+    <p>© 2026 Boxing Hub. Keep Learning. Keep Improving.</p>
+</footer>
 
 <script>
 
@@ -83,16 +109,37 @@ if (localStorage.getItem("boxingTheme") === "light") {
 function resetProgress() {
 
     const confirmReset = confirm(
-        "Are you sure you want to reset your progress?"
+        "Are you sure you want to reset all your Boxing Hub progress?"
     );
 
     if (confirmReset) {
 
-        localStorage.removeItem("boxingSessions");
-        localStorage.removeItem("boxingMinutes");
-        localStorage.removeItem("boxingStreak");
+        const keysToRemove = [
+            "boxingSessions",
+            "boxingMinutes",
+            "boxingStreak",
+            "sessions",
+            "minutes",
+            "streak",
+            "boxingWeeklyActivity",
+            "boxingTrainingHistory",
+            "boxingDailyChecklist"
+        ];
 
-        alert("Progress reset successfully!");
+        keysToRemove.forEach(key => {
+            localStorage.removeItem(key);
+        });
+
+        // Remove daily checklist records
+        Object.keys(localStorage).forEach(key => {
+            if (key.startsWith("boxingChecklist_")) {
+                localStorage.removeItem(key);
+            }
+        });
+
+        alert("All progress has been reset successfully!");
+
+        location.reload();
     }
 }
 
