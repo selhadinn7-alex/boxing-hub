@@ -195,3 +195,27 @@ footer {
         font-size: 30px;
     }
 }
+/* Light Mode */
+body.light-mode {
+    background: #f4f4f4;
+    color: #222;
+}
+
+body.light-mode header {
+    background: #ffffff;
+    color: #222;
+}
+
+body.light-mode nav a {
+    color: #222;
+}
+
+body.light-mode .card {
+    background: #ffffff;
+    color: #222;
+    border: 1px solid #ddd;
+}
+
+body.light-mode p {
+    color: #333;
+}
