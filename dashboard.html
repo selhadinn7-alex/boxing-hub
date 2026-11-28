@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Boxing Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Boxing Hub</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="training.html">Training</a>
+        <a href="techniques.html">Techniques</a>
+        <a href="workouts.html">Workouts</a>
+        <a href="timer.html">Timer</a>
+        <a href="ai-coach.html">AI Coach</a>
+        <a href="progress.html">Progress</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <h1>Training Dashboard</h1>
+        <p>Welcome to your Boxing Hub training center.</p>
+    </section>
+
+    <h2>My Training Statistics</h2>
+
+    <div class="grid">
+
+        <div class="card">
+            <h2>Total Sessions</h2>
+            <h1 id="sessions">0</h1>
+        </div>
+
+        <div class="card">
+            <h2>Training Minutes</h2>
+            <h1 id="minutes">0</h1>
+        </div>
+
+        <div class="card">
+            <h2>Training Days</h2>
+            <h1 id="streak">0</h1>
+        </div>
+
+    </div>
+
+    <section class="card">
+        <h2>Weekly Activity</h2>
+        <p>Your training progress overview.</p>
+        <div id="weeklyActivity"></div>
+    </section>
+
+    <section class="card">
+        <h2>Quick Access</h2>
+
+        <a href="training.html" class="btn">Start Training</a>
+        <a href="timer.html" class="btn">Open Timer</a>
+        <a href="ai-coach.html" class="btn">AI Coach</a>
+        <a href="progress.html" class="btn">My Progress</a>
+    </section>
+
+</main>
+
+<script>
+
+// Load saved statistics
+const sessions = Number(localStorage.getItem("boxingSessions")) || 0;
+const minutes = Number(localStorage.getItem("boxingMinutes")) || 0;
+const streak = Number(localStorage.getItem("boxingStreak")) || 0;
+
+// Display statistics
+document.getElementById("sessions").textContent = sessions;
+document.getElementById("minutes").textContent = minutes;
+document.getElementById("streak").textContent = streak;
+
+// Weekly activity placeholder
+document.getElementById("weeklyActivity").innerHTML =
+    "<p>Total training sessions recorded: " + sessions + "</p>";
+
+</script>
+
+</body>
+</html>
