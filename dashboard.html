@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,9 +7,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-    content="Boxing Hub helps beginners learn boxing, follow training plans, practice techniques, track progress, and improve their skills.">
+        content="Boxing Hub helps beginners learn boxing, follow training plans, practice techniques, track progress, and improve their boxing skills.">
 
-
+    <meta name="theme-color" content="#111111">
 
     <title>Dashboard | Boxing Hub</title>
 
@@ -27,6 +28,20 @@
 
         .dashboard-muted {
             color: #aaa;
+        }
+
+        /* ACCESSIBILITY */
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
 
         /* STATISTICS */
@@ -251,9 +266,15 @@
             transform: translateY(-2px);
         }
 
+        .dashboard-links a:focus-visible {
+            outline: 3px solid white;
+            outline-offset: 3px;
+        }
+
         /* MOBILE */
 
         @media (max-width: 600px) {
+
             .dashboard-card {
                 padding: 18px;
             }
@@ -299,6 +320,16 @@
                 font-size: 10px;
             }
         }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
     </style>
 </head>
 
@@ -310,7 +341,7 @@
         BOXING <span>HUB</span>
     </div>
 
-    <nav>
+    <nav aria-label="Main navigation">
         <a href="index.html">Home</a>
         <a href="training.html">Training</a>
         <a href="techniques.html">Techniques</a>
@@ -319,7 +350,7 @@
         <a href="timer.html">Timer</a>
         <a href="ai-coach.html">AI Coach</a>
         <a href="progress.html">Progress</a>
-        <a href="dashboard.html">Dashboard</a>
+        <a href="dashboard.html" aria-current="page">Dashboard</a>
         <a href="settings.html">Settings</a>
     </nav>
 
@@ -341,7 +372,11 @@
 
     <!-- STATISTICS -->
 
-    <section class="dashboard-grid">
+    <section class="dashboard-grid" aria-labelledby="statisticsTitle">
+
+        <h2 id="statisticsTitle" class="sr-only">
+            Training Statistics
+        </h2>
 
         <div class="dashboard-card">
             <h3>TOTAL SESSIONS</h3>
@@ -407,7 +442,14 @@
 
         </div>
 
-        <div class="dashboard-progress">
+        <div
+            class="dashboard-progress"
+            role="progressbar"
+            aria-label="Weekly training goal"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+        >
 
             <div
                 class="dashboard-progress-fill"
@@ -432,9 +474,16 @@
             Your daily training minutes over the last 7 days.
         </p>
 
-        <div class="performance-chart" id="performanceChart">
+        <div
+            class="performance-chart"
+            id="performanceChart"
+            role="img"
+            aria-label="Training minutes chart for the last seven days"
+        >
 
         </div>
+
+        <p class="sr-only" id="chartDescription" aria-live="polite"></p>
 
     </section>
 
@@ -536,7 +585,7 @@
 
         <h2>📅 RECENT TRAINING HISTORY</h2>
 
-        <div id="recentHistory">
+        <div id="recentHistory" aria-live="polite">
             No training records yet.
         </div>
 
@@ -592,11 +641,17 @@ function getDateKey(date) {
 function getStoredObject(key) {
 
     try {
+
         return JSON.parse(
             localStorage.getItem(key) || "{}"
         );
+
     } catch (error) {
+
+        console.error("Storage reading error:", error);
+
         return {};
+
     }
 
 }
@@ -695,7 +750,9 @@ function loadDashboard() {
             sessions > 0 ||
             (Number(activity.days) || 0) > 0
         ) {
+
             activeDays++;
+
         }
 
         lastSevenDays.push({
@@ -722,23 +779,34 @@ function loadDashboard() {
         100
     );
 
+    const roundedWeeklyPercentage =
+        Math.round(weeklyPercentage);
+
     document.getElementById("weeklyProgress").style.width =
         weeklyPercentage + "%";
 
     document.getElementById("weeklyGoalText").textContent =
-        Math.round(weeklyPercentage) + "%";
+        roundedWeeklyPercentage + "%";
+
+    document.querySelector(".dashboard-progress")
+        .setAttribute("aria-valuenow", roundedWeeklyPercentage);
 
 
     /* TRAINING PERFORMANCE CHART */
 
     const chart = document.getElementById("performanceChart");
 
-    chart.innerHTML = "";
+    const chartDescription =
+        document.getElementById("chartDescription");
+
+    chart.replaceChildren();
 
     const maximumMinutes = Math.max(
         ...lastSevenDays.map(day => day.minutes),
         1
     );
+
+    const chartFragment = document.createDocumentFragment();
 
     lastSevenDays.forEach(day => {
 
@@ -752,30 +820,50 @@ function loadDashboard() {
             : 3;
 
         const chartBar = document.createElement("div");
+
         chartBar.className = "chart-bar";
 
         const label = document.createElement("span");
+
         label.textContent = dayName;
 
         const bar = document.createElement("div");
+
         bar.className = "bar";
 
         const fill = document.createElement("div");
+
         fill.style.height = percentage + "%";
+
         fill.title = day.minutes + " minutes";
 
+        fill.setAttribute("aria-hidden", "true");
+
         const value = document.createElement("small");
+
         value.textContent = day.minutes + "m";
 
         bar.appendChild(fill);
 
         chartBar.appendChild(label);
+
         chartBar.appendChild(bar);
+
         chartBar.appendChild(value);
 
-        chart.appendChild(chartBar);
+        chartFragment.appendChild(chartBar);
 
     });
+
+    chart.appendChild(chartFragment);
+
+    chartDescription.textContent =
+        "Last seven days: " +
+        lastSevenDays.map(day =>
+            day.date.toLocaleDateString("en-US", {
+                weekday: "long"
+            }) + ": " + day.minutes + " minutes"
+        ).join(", ");
 
 
     /* SESSION GOAL */
@@ -833,7 +921,7 @@ function loadDashboard() {
 
     const dates = Object.keys(history).sort().reverse();
 
-    historyContainer.innerHTML = "";
+    historyContainer.replaceChildren();
 
     if (dates.length === 0) {
 
@@ -842,11 +930,15 @@ function loadDashboard() {
 
     } else {
 
+        const historyFragment =
+            document.createDocumentFragment();
+
         dates.slice(0, 5).forEach(dateKey => {
 
             const record = history[dateKey];
 
             const row = document.createElement("div");
+
             row.className = "history-row";
 
             const dateText = document.createElement("span");
@@ -873,11 +965,14 @@ function loadDashboard() {
             resultText.className = "history-result";
 
             row.appendChild(dateText);
+
             row.appendChild(resultText);
 
-            historyContainer.appendChild(row);
+            historyFragment.appendChild(row);
 
         });
+
+        historyContainer.appendChild(historyFragment);
 
     }
 
