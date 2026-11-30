@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,6 +10,24 @@
     <link rel="stylesheet" href="style.css">
 
     <style>
+        /* =========================
+           DASHBOARD
+        ========================= */
+
+        .dashboard-welcome {
+            margin: 20px 0 28px;
+        }
+
+        .dashboard-welcome h1 {
+            margin-bottom: 8px;
+        }
+
+        .dashboard-muted {
+            color: #aaa;
+        }
+
+        /* STATISTICS */
+
         .dashboard-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -23,11 +40,18 @@
             border: 1px solid #383838;
             border-radius: 12px;
             padding: 22px;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            border-color: #ef4444;
         }
 
         .dashboard-card h3 {
             color: #aaa;
             font-size: 14px;
+            margin-bottom: 8px;
         }
 
         .dashboard-number {
@@ -36,12 +60,27 @@
             font-weight: bold;
         }
 
+        /* SECTIONS */
+
         .dashboard-section {
             background: #202020;
             border: 1px solid #383838;
             border-radius: 12px;
             padding: 22px;
             margin: 20px 0;
+        }
+
+        .dashboard-section h2 {
+            margin-bottom: 15px;
+        }
+
+        /* WEEKLY GOAL */
+
+        .goal-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 8px;
         }
 
         .dashboard-progress {
@@ -56,8 +95,67 @@
             height: 100%;
             width: 0%;
             background: #16a34a;
-            transition: width 0.3s;
+            transition: width 0.5s ease;
         }
+
+        .goal-text {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* LEVEL */
+
+        .level-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .level-title {
+            color: #ef4444;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .level-description {
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        /* ACHIEVEMENTS */
+
+        .achievement-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .achievement {
+            border: 1px solid #383838;
+            border-radius: 10px;
+            padding: 18px;
+            text-align: center;
+            background: #181818;
+        }
+
+        .achievement-icon {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .achievement h3 {
+            margin-bottom: 5px;
+        }
+
+        .achievement p {
+            color: #aaa;
+            font-size: 13px;
+        }
+
+        /* HISTORY */
 
         .history-row {
             display: flex;
@@ -66,6 +164,17 @@
             padding: 13px 0;
             border-bottom: 1px solid #444;
         }
+
+        .history-row:last-child {
+            border-bottom: none;
+        }
+
+        .history-result {
+            color: #16a34a;
+            font-weight: bold;
+        }
+
+        /* QUICK ACCESS */
 
         .dashboard-links {
             display: flex;
@@ -80,10 +189,42 @@
             padding: 12px 18px;
             border-radius: 8px;
             text-decoration: none;
+            transition: transform 0.2s, background 0.2s;
         }
 
-        .dashboard-muted {
-            color: #aaa;
+        .dashboard-links a:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+
+            .dashboard-card {
+                padding: 18px;
+            }
+
+            .dashboard-section {
+                padding: 18px;
+            }
+
+            .dashboard-number {
+                font-size: 28px;
+            }
+
+            .goal-header {
+                flex-direction: column;
+            }
+
+            .history-row {
+                flex-direction: column;
+            }
+
+            .dashboard-links a {
+                width: 100%;
+                text-align: center;
+            }
         }
     </style>
 </head>
@@ -91,71 +232,256 @@
 <body>
 
 <header>
+
     <div class="logo">
         BOXING <span>HUB</span>
     </div>
-   
-<nav>
-    <a href="index.html">Home</a>
-    <a href="training.html">Training</a>
-    <a href="techniques.html">Techniques</a>
-    <a href="plans.html">Plans</a>
-    <a href="workouts.html">Workouts</a>
-    <a href="timer.html">Timer</a>
-    <a href="ai-coach.html">AI Coach</a>
-    <a href="progress.html">Progress</a>
-    <a href="dashboard.html">Dashboard</a>
-    <a href="settings.html">Settings</a>
-</nav>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="training.html">Training</a>
+        <a href="techniques.html">Techniques</a>
+        <a href="plans.html">Plans</a>
+        <a href="workouts.html">Workouts</a>
+        <a href="timer.html">Timer</a>
+        <a href="ai-coach.html">AI Coach</a>
+        <a href="progress.html">Progress</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+
 </header>
 
 <main class="container">
 
-    <h1>MY DASHBOARD</h1>
-    <p class="dashboard-muted">Welcome to your Boxing Hub training overview.</p>
+    <!-- WELCOME -->
+
+    <section class="dashboard-welcome">
+
+        <h1>MY DASHBOARD</h1>
+
+        <p class="dashboard-muted">
+            Welcome to your Boxing Hub training overview.
+        </p>
+
+    </section>
+
+    <!-- STATISTICS -->
 
     <section class="dashboard-grid">
 
         <div class="dashboard-card">
             <h3>TOTAL SESSIONS</h3>
-            <div class="dashboard-number" id="totalSessions">0</div>
+
+            <div
+                class="dashboard-number"
+                id="totalSessions">
+                0
+            </div>
         </div>
 
         <div class="dashboard-card">
             <h3>TOTAL MINUTES</h3>
-            <div class="dashboard-number" id="totalMinutes">0</div>
+
+            <div
+                class="dashboard-number"
+                id="totalMinutes">
+                0
+            </div>
         </div>
 
         <div class="dashboard-card">
             <h3>TRAINING STREAK</h3>
-            <div class="dashboard-number" id="trainingStreak">0</div>
+
+            <div
+                class="dashboard-number"
+                id="trainingStreak">
+                0
+            </div>
         </div>
 
         <div class="dashboard-card">
             <h3>ACTIVE DAYS THIS WEEK</h3>
-            <div class="dashboard-number" id="activeDays">0</div>
+
+            <div
+                class="dashboard-number"
+                id="activeDays">
+                0
+            </div>
         </div>
 
     </section>
+
+    <!-- TRAINING LEVEL -->
+
+    <section class="dashboard-section">
+
+        <h2>🥊 TRAINING LEVEL</h2>
+
+        <div class="level-box">
+
+            <div>
+                <div
+                    class="level-title"
+                    id="trainingLevel">
+                    Beginner
+                </div>
+
+                <div
+                    class="level-description"
+                    id="levelDescription">
+                    Start building your boxing fundamentals.
+                </div>
+            </div>
+
+            <div>
+                <strong id="levelSessions">
+                    0 sessions
+                </strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- WEEKLY ACTIVITY -->
 
     <section class="dashboard-section">
 
         <h2>📊 WEEKLY ACTIVITY</h2>
 
-        <p id="weeklyMinutes">0 training minutes this week</p>
+        <div class="goal-header">
+
+            <span id="weeklyMinutes">
+                0 training minutes this week
+            </span>
+
+            <strong id="weeklyGoalText">
+                0%
+            </strong>
+
+        </div>
 
         <div class="dashboard-progress">
+
             <div
                 class="dashboard-progress-fill"
                 id="weeklyProgress">
             </div>
+
         </div>
 
-        <p class="dashboard-muted" id="weeklySessions">
+        <p
+            class="goal-text"
+            id="weeklySessions">
             0 sessions this week
         </p>
 
     </section>
+
+    <!-- PROGRESS OVERVIEW -->
+
+    <section class="dashboard-section">
+
+        <h2>🎯 PROGRESS OVERVIEW</h2>
+
+        <p class="dashboard-muted">
+            Keep training consistently and build your boxing habits.
+        </p>
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+
+                <h3>SESSION GOAL</h3>
+
+                <div
+                    class="dashboard-number"
+                    id="sessionGoal">
+                    0%
+                </div>
+
+                <p class="dashboard-muted">
+                    Based on 10 sessions
+                </p>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <h3>MINUTE GOAL</h3>
+
+                <div
+                    class="dashboard-number"
+                    id="minuteGoal">
+                    0%
+                </div>
+
+                <p class="dashboard-muted">
+                    Based on 150 minutes
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+
+    <section class="dashboard-section">
+
+        <h2>🏆 ACHIEVEMENTS</h2>
+
+        <div class="achievement-grid">
+
+            <div class="achievement">
+
+                <div class="achievement-icon">
+                    🥊
+                </div>
+
+                <h3>First Session</h3>
+
+                <p id="achievementSession">
+                    Complete your first training session.
+                </p>
+
+            </div>
+
+            <div class="achievement">
+
+                <div class="achievement-icon">
+                    🔥
+                </div>
+
+                <h3>5 Sessions</h3>
+
+                <p id="achievementFive">
+                    Complete 5 training sessions.
+                </p>
+
+            </div>
+
+            <div class="achievement">
+
+                <div class="achievement-icon">
+                    🏆
+                </div>
+
+                <h3>10 Sessions</h3>
+
+                <p id="achievementTen">
+                    Complete 10 training sessions.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- TRAINING HISTORY -->
 
     <section class="dashboard-section">
 
@@ -167,16 +493,34 @@
 
     </section>
 
+    <!-- QUICK ACCESS -->
+
     <section class="dashboard-section">
 
         <h2>🚀 QUICK ACCESS</h2>
 
         <div class="dashboard-links">
-            <a href="plans.html">Training Plans</a>
-            <a href="progress.html">My Progress</a>
-            <a href="workouts.html">Workouts</a>
-            <a href="timer.html">Training Timer</a>
-            <a href="ai-coach.html">AI Coach</a>
+
+            <a href="plans.html">
+                Training Plans
+            </a>
+
+            <a href="progress.html">
+                My Progress
+            </a>
+
+            <a href="workouts.html">
+                Workouts
+            </a>
+
+            <a href="timer.html">
+                Training Timer
+            </a>
+
+            <a href="ai-coach.html">
+                AI Coach
+            </a>
+
         </div>
 
     </section>
@@ -185,34 +529,129 @@
 
 <script>
 
+/* =========================
+   HELPER FUNCTIONS
+========================= */
+
 function getNumber(key) {
-    return Number(localStorage.getItem(key)) || 0;
+
+    return Number(
+        localStorage.getItem(key)
+    ) || 0;
+
 }
 
 function getDateKey(date) {
-    const year = date.getFullYear();
-    const month = String(date.getMonth() + 1).padStart(2, "0");
-    const day = String(date.getDate()).padStart(2, "0");
+
+    const year =
+        date.getFullYear();
+
+    const month =
+        String(
+            date.getMonth() + 1
+        ).padStart(2, "0");
+
+    const day =
+        String(
+            date.getDate()
+        ).padStart(2, "0");
 
     return `${year}-${month}-${day}`;
+
 }
+
+
+/* =========================
+   LOAD DASHBOARD
+========================= */
 
 function loadDashboard() {
 
-    // Main statistics
-    document.getElementById("totalSessions").textContent =
+    /* MAIN STATISTICS */
+
+    const totalSessions =
         getNumber("sessions");
 
-    document.getElementById("totalMinutes").textContent =
+    const totalMinutes =
         getNumber("minutes");
 
-    document.getElementById("trainingStreak").textContent =
+    const trainingStreak =
         getNumber("streak");
 
-    // Weekly activity
-    const weeklyActivity = JSON.parse(
-        localStorage.getItem("boxingWeeklyActivity") || "{}"
-    );
+    document.getElementById(
+        "totalSessions"
+    ).textContent =
+        totalSessions;
+
+    document.getElementById(
+        "totalMinutes"
+    ).textContent =
+        totalMinutes;
+
+    document.getElementById(
+        "trainingStreak"
+    ).textContent =
+        trainingStreak;
+
+
+    /* TRAINING LEVEL */
+
+    let level =
+        "Beginner";
+
+    let description =
+        "Start building your boxing fundamentals.";
+
+    if (totalSessions >= 20) {
+
+        level =
+            "Advanced";
+
+        description =
+            "Keep improving your skills and consistency.";
+
+    } else if (totalSessions >= 10) {
+
+        level =
+            "Intermediate";
+
+        description =
+            "Great progress. Keep developing your fundamentals.";
+
+    } else if (totalSessions >= 5) {
+
+        level =
+            "Developing";
+
+        description =
+            "You are building a strong training habit.";
+
+    }
+
+    document.getElementById(
+        "trainingLevel"
+    ).textContent =
+        level;
+
+    document.getElementById(
+        "levelDescription"
+    ).textContent =
+        description;
+
+    document.getElementById(
+        "levelSessions"
+    ).textContent =
+        totalSessions + " sessions";
+
+
+    /* WEEKLY ACTIVITY */
+
+    const weeklyActivity =
+        JSON.parse(
+            localStorage.getItem(
+                "boxingWeeklyActivity"
+            ) || "{}"
+        );
 
     let weeklyMinutes = 0;
     let weeklySessions = 0;
@@ -220,93 +659,262 @@ function loadDashboard() {
 
     for (let i = 0; i < 7; i++) {
 
-        const date = new Date();
-        date.setDate(date.getDate() - i);
+        const date =
+            new Date();
 
-        const key = getDateKey(date);
-        const activity = weeklyActivity[key];
+        date.setDate(
+            date.getDate() - i
+        );
+
+        const key =
+            getDateKey(date);
+
+        const activity =
+            weeklyActivity[key];
 
         if (activity) {
-            weeklyMinutes += Number(activity.minutes) || 0;
-            weeklySessions += Number(activity.sessions) || 0;
+
+            weeklyMinutes +=
+                Number(
+                    activity.minutes
+                ) || 0;
+
+            weeklySessions +=
+                Number(
+                    activity.sessions
+                ) || 0;
 
             if (
                 (Number(activity.minutes) || 0) > 0 ||
                 (Number(activity.sessions) || 0) > 0 ||
                 (Number(activity.days) || 0) > 0
             ) {
+
                 activeDays++;
+
             }
+
         }
+
     }
 
-    document.getElementById("activeDays").textContent =
+    document.getElementById(
+        "activeDays"
+    ).textContent =
         activeDays;
 
-    document.getElementById("weeklyMinutes").textContent =
-        weeklyMinutes + " training minutes this week";
+    document.getElementById(
+        "weeklyMinutes"
+    ).textContent =
+        weeklyMinutes +
+        " training minutes this week";
 
-    document.getElementById("weeklySessions").textContent =
-        weeklySessions + " sessions this week";
+    document.getElementById(
+        "weeklySessions"
+    ).textContent =
+        weeklySessions +
+        " sessions this week";
 
-    const weeklyPercentage = Math.min(
-        (weeklyMinutes / 150) * 100,
-        100
-    );
 
-    document.getElementById("weeklyProgress").style.width =
+    /* WEEKLY GOAL */
+
+    const weeklyPercentage =
+        Math.min(
+            (weeklyMinutes / 150) * 100,
+            100
+        );
+
+    document.getElementById(
+        "weeklyProgress"
+    ).style.width =
         weeklyPercentage + "%";
 
-    // Recent training history
-    const history = JSON.parse(
-        localStorage.getItem("boxingTrainingHistory") || "{}"
-    );
+    document.getElementById(
+        "weeklyGoalText"
+    ).textContent =
+        Math.round(
+            weeklyPercentage
+        ) + "%";
+
+
+    /* SESSION GOAL */
+
+    const sessionPercentage =
+        Math.min(
+            (totalSessions / 10) * 100,
+            100
+        );
+
+    document.getElementById(
+        "sessionGoal"
+    ).textContent =
+        Math.round(
+            sessionPercentage
+        ) + "%";
+
+
+    /* MINUTE GOAL */
+
+    const minutePercentage =
+        Math.min(
+            (totalMinutes / 150) * 100,
+            100
+        );
+
+    document.getElementById(
+        "minuteGoal"
+    ).textContent =
+        Math.round(
+            minutePercentage
+        ) + "%";
+
+
+    /* ACHIEVEMENTS */
+
+    const achievementSession =
+        document.getElementById(
+            "achievementSession"
+        );
+
+    const achievementFive =
+        document.getElementById(
+            "achievementFive"
+        );
+
+    const achievementTen =
+        document.getElementById(
+            "achievementTen"
+        );
+
+
+    if (totalSessions >= 1) {
+
+        achievementSession.textContent =
+            "Unlocked! First session completed.";
+
+    }
+
+
+    if (totalSessions >= 5) {
+
+        achievementFive.textContent =
+            "Unlocked! 5 training sessions completed.";
+
+    }
+
+
+    if (totalSessions >= 10) {
+
+        achievementTen.textContent =
+            "Unlocked! 10 training sessions completed.";
+
+    }
+
+
+    /* TRAINING HISTORY */
+
+    const history =
+        JSON.parse(
+            localStorage.getItem(
+                "boxingTrainingHistory"
+            ) || "{}"
+        );
 
     const historyContainer =
-        document.getElementById("recentHistory");
+        document.getElementById(
+            "recentHistory"
+        );
 
-    const dates = Object.keys(history).sort().reverse();
+    const dates =
+        Object.keys(history)
+            .sort()
+            .reverse();
 
     historyContainer.innerHTML = "";
 
     if (dates.length === 0) {
+
         historyContainer.textContent =
             "No training records yet.";
+
         return;
+
     }
 
-    dates.slice(0, 5).forEach(dateKey => {
 
-        const record = history[dateKey];
+    dates.slice(0, 5)
+        .forEach(dateKey => {
 
-        const row = document.createElement("div");
-        row.className = "history-row";
+            const record =
+                history[dateKey];
 
-        const dateText = document.createElement("span");
-        const resultText = document.createElement("strong");
+            const row =
+                document.createElement(
+                    "div"
+                );
 
-        const date = new Date(dateKey + "T12:00:00");
+            row.className =
+                "history-row";
 
-        dateText.textContent = date.toLocaleDateString(
-            "en-US",
-            {
-                month: "short",
-                day: "numeric",
-                year: "numeric"
-            }
-        );
 
-        resultText.textContent =
-            record.completed + "/" + record.total + " tasks";
+            const dateText =
+                document.createElement(
+                    "span"
+                );
 
-        resultText.style.color = "#16a34a";
+            const resultText =
+                document.createElement(
+                    "span"
+                );
 
-        row.appendChild(dateText);
-        row.appendChild(resultText);
+            const date =
+                new Date(
+                    dateKey +
+                    "T12:00:00"
+                );
 
-        historyContainer.appendChild(row);
-    });
+
+            dateText.textContent =
+                date.toLocaleDateString(
+                    "en-US",
+                    {
+                        month: "short",
+                        day: "numeric",
+                        year: "numeric"
+                    }
+                );
+
+
+            resultText.textContent =
+                record.completed +
+                "/" +
+                record.total +
+                " tasks";
+
+            resultText.className =
+                "history-result";
+
+
+            row.appendChild(
+                dateText
+            );
+
+            row.appendChild(
+                resultText
+            );
+
+            historyContainer.appendChild(
+                row
+            );
+
+        });
+
 }
+
+
+/* =========================
+   START DASHBOARD
+========================= */
 
 loadDashboard();
 
