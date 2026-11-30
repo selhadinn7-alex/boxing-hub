@@ -226,9 +226,72 @@
                 text-align: center;
             }
         }
+        
     </style>
 </head>
+/* TRAINING PERFORMANCE */
 
+.performance-chart {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    height: 220px;
+    padding: 20px 10px 10px;
+}
+
+.chart-bar {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 8px;
+}
+
+.chart-bar span {
+    font-size: 13px;
+    color: #cccccc;
+}
+
+.bar {
+    width: 100%;
+    max-width: 45px;
+    height: 160px;
+    background: #222222;
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+}
+
+.bar div {
+    width: 100%;
+    background: #e50914;
+    border-radius: 8px 8px 0 0;
+    transition: height 0.4s ease;
+}
+
+.bar div:hover {
+    background: #ff3030;
+}
+
+@media (max-width: 600px) {
+    .performance-chart {
+        gap: 6px;
+        height: 180px;
+    }
+
+    .bar {
+        max-width: 30px;
+        height: 130px;
+    }
+
+    .chart-bar span {
+        font-size: 11px;
+    }
+}
 <body>
 
 <header>
