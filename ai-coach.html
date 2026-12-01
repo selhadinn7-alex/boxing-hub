@@ -207,3 +207,420 @@ function askCoach() {
 </body>
 
 </html>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Explore the Boxing Hub virtual coach for beginner-friendly guidance on boxing techniques, footwork, workouts and training basics.">
+
+    <meta name="theme-color" content="#111111">
+
+    <title>AI Coach | Boxing Hub</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .coach-box {
+            max-width: 650px;
+            margin: 25px auto;
+            padding: 25px;
+            background: #1c1c1c;
+            border: 1px solid #333;
+            border-radius: 12px;
+        }
+
+        .coach-input {
+            width: 100%;
+            padding: 14px;
+            margin: 15px 0;
+            border-radius: 6px;
+            border: 1px solid #555;
+            background: #080808;
+            color: white;
+            font-size: 16px;
+        }
+
+        .coach-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .coach-buttons button {
+            padding: 12px 18px;
+            background: #e50914;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .coach-buttons button:hover {
+            background: #b20710;
+        }
+
+        .quick-questions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 15px 0;
+        }
+
+        .quick-questions button {
+            padding: 9px 12px;
+            border: 1px solid #555;
+            border-radius: 20px;
+            background: #111;
+            color: white;
+            cursor: pointer;
+        }
+
+        #answer {
+            margin-top: 20px;
+            padding: 18px;
+            min-height: 90px;
+            background: #080808;
+            border: 1px solid #292929;
+            border-radius: 8px;
+            color: #ddd;
+            line-height: 1.7;
+        }
+
+        .coach-note {
+            color: #bbb;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid #e50914;
+            outline-offset: 3px;
+        }
+
+        body.light-mode .coach-box {
+            background: white;
+            border-color: #ddd;
+        }
+
+        body.light-mode .coach-input {
+            background: white;
+            color: #222;
+        }
+
+        body.light-mode #answer {
+            background: #f4f4f4;
+            color: #222;
+        }
+
+        body.light-mode .quick-questions button {
+            background: #eee;
+            color: #222;
+        }
+
+        body.light-mode .coach-note {
+            color: #444;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        BOXING <span>HUB</span>
+    </div>
+
+    <nav aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="training.html">Training</a>
+        <a href="techniques.html">Techniques</a>
+        <a href="plans.html">Plans</a>
+        <a href="workouts.html">Workouts</a>
+        <a href="timer.html">Timer</a>
+        <a href="ai-coach.html" aria-current="page">AI Coach</a>
+        <a href="progress.html">Progress</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="settings.html">Settings</a>
+    </nav>
+
+</header>
+
+<main>
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <p class="tagline">VIRTUAL BOXING COACH</p>
+
+        <h1>
+            YOUR PERSONAL<br>
+            <span>BOXING COACH.</span>
+        </h1>
+
+        <p class="description">
+            Explore boxing fundamentals and get
+            beginner-friendly training guidance.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="features">
+
+    <h2>ASK YOUR COACH</h2>
+
+    <div class="coach-box">
+
+        <div class="icon">🤖</div>
+
+        <h3>Boxing Coach</h3>
+
+        <p>
+            Ask about boxing techniques, training,
+            fitness and beginner workouts.
+        </p>
+
+        <div class="quick-questions">
+
+            <button type="button" data-question="What is a jab?">
+                Jab
+            </button>
+
+            <button type="button" data-question="What is a cross?">
+                Cross
+            </button>
+
+            <button type="button" data-question="Explain footwork">
+                Footwork
+            </button>
+
+            <button type="button" data-question="Give me a beginner workout">
+                Workout
+            </button>
+
+            <button type="button" data-question="How do I defend safely?">
+                Defense
+            </button>
+
+        </div>
+
+        <label for="question">Your question</label>
+
+        <input
+            type="text"
+            id="question"
+            class="coach-input"
+            placeholder="Example: What is a jab?"
+            maxlength="200"
+        >
+
+        <div class="coach-buttons">
+
+            <button type="button" id="askBtn">
+                ASK COACH
+            </button>
+
+            <button type="button" id="clearBtn">
+                CLEAR
+            </button>
+
+        </div>
+
+        <div
+            id="answer"
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+        >
+            Your coach's answer will appear here.
+        </div>
+
+        <p class="coach-note">
+            This is a basic educational virtual coach,
+            not a substitute for a qualified boxing instructor.
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+
+    <p>
+        © 2026 Boxing Hub | Train Hard. Fight Smart.
+    </p>
+
+</footer>
+
+<script>
+
+"use strict";
+
+const questionInput = document.getElementById("question");
+const answerBox = document.getElementById("answer");
+
+const askBtn = document.getElementById("askBtn");
+const clearBtn = document.getElementById("clearBtn");
+
+function askCoach() {
+
+    const question = questionInput.value.trim();
+
+    if (!question) {
+
+        answerBox.textContent =
+            "Please enter a boxing question.";
+
+        return;
+    }
+
+    const q = question.toLowerCase();
+
+    let response =
+        "Start with the fundamentals: comfortable stance, balance, footwork, basic techniques and controlled practice. Ask about a specific topic to learn more.";
+
+    if (q.includes("jab")) {
+
+        response =
+            "JAB: The jab is a basic straight punch using your lead hand. Learn it slowly, maintain your balance and return your hand to your guard.";
+
+    }
+
+    else if (q.includes("cross")) {
+
+        response =
+            "CROSS: The cross is a straight punch using your rear hand. Focus on balance, controlled movement and returning to your guard.";
+
+    }
+
+    else if (q.includes("hook")) {
+
+        response =
+            "HOOK: A hook is a curved punch. Learn the basic movement slowly with a qualified instructor and maintain comfortable balance.";
+
+    }
+
+    else if (q.includes("uppercut")) {
+
+        response =
+            "UPPERCUT: An uppercut is a short upward punch. Focus on learning the movement with control and proper supervision.";
+
+    }
+
+    else if (
+        q.includes("stance") ||
+        q.includes("guard")
+    ) {
+
+        response =
+            "STANCE: A comfortable boxing stance helps you stay balanced. Keep your hands in a protective position, your chin comfortably tucked and your feet stable.";
+
+    }
+
+    else if (q.includes("footwork")) {
+
+        response =
+            "FOOTWORK: Practice small, controlled steps. Keep your balance and avoid crossing your feet. Start slowly in a clear, safe space.";
+
+    }
+
+    else if (
+        q.includes("defense") ||
+        q.includes("blocking") ||
+        q.includes("protect")
+    ) {
+
+        response =
+            "DEFENSE: Learn basic protective positioning and controlled defensive movements with a qualified instructor. Avoid practicing contact drills without proper supervision.";
+
+    }
+
+    else if (
+        q.includes("workout") ||
+        q.includes("training") ||
+        q.includes("exercise")
+    ) {
+
+        response =
+            "BEGINNER WORKOUT: Begin with gentle warm-up movements, practice basic footwork and shadow boxing at a comfortable pace, then cool down. Take breaks and stop if you feel pain or dizzy.";
+
+    }
+
+    else if (
+        q.includes("cardio") ||
+        q.includes("fitness")
+    ) {
+
+        response =
+            "FITNESS: Walking, comfortable jogging and other enjoyable activities can help build general fitness. Choose an intensity that feels manageable and allow time for recovery.";
+
+    }
+
+    else if (
+        q.includes("rest") ||
+        q.includes("recovery")
+    ) {
+
+        response =
+            "RECOVERY: Rest is an important part of learning and improving. Get enough sleep, drink water and allow your body time to recover between sessions.";
+
+    }
+
+    answerBox.textContent = response;
+
+}
+
+function clearCoach() {
+
+    questionInput.value = "";
+
+    answerBox.textContent =
+        "Your coach's answer will appear here.";
+
+    questionInput.focus();
+
+}
+
+askBtn.addEventListener("click", askCoach);
+
+clearBtn.addEventListener("click", clearCoach);
+
+questionInput.addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+        askCoach();
+    }
+
+});
+
+document.querySelectorAll("[data-question]").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        questionInput.value = button.dataset.question;
+
+        askCoach();
+
+    });
+
+});
+
+</script>
+
+</body>
+
+</html>
+
